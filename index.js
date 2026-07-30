@@ -1,5 +1,5 @@
 let player = {
-    name: "Per",
+    name: "Player", //inserisci il tuo nome
     chips: 200
 }
 
@@ -13,7 +13,7 @@ let sumEl = document.getElementById("sum-el")
 let cardsEl = document.getElementById("cards-el")
 let playerEl = document.getElementById("player-el")
 
-playerEl.textContent = player.name + ": $" + player.chips
+playerEl.textContent = player.name + ": €" + player.chips
 
 function getRandomCard() {
     let randomNumber = Math.floor( Math.random()*13 ) + 1
@@ -36,19 +36,19 @@ function startGame() {
 }
 
 function renderGame() {
-    cardsEl.textContent = "Cards: "
+    cardsEl.textContent = "Carte: "
     for (let i = 0; i < cards.length; i++) {
         cardsEl.textContent += cards[i] + " "
     }
     
-    sumEl.textContent = "Sum: " + sum
+    sumEl.textContent = "Somma: " + sum
     if (sum <= 20) {
-        message = "Do you want to draw a new card?"
+        message = "Vuoi pescare una nuova carta?"
     } else if (sum === 21) {
-        message = "You've got Blackjack!"
+        message = "Hai fatto Blackjack!"
         hasBlackJack = true
     } else {
-        message = "You're out of the game!"
+        message = "Sei fuori dal gioco!"
         isAlive = false
     }
     messageEl.textContent = message
